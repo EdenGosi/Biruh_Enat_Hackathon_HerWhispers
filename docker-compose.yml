@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: herwhispers-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: herwhispers
+      POSTGRES_PASSWORD: herwhispers
+      POSTGRES_DB: herwhispers
+    ports:
+      - "5433:5432"
+    volumes:
+      - herwhispers-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U herwhispers"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  herwhispers-pg:

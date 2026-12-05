@@ -15,6 +15,7 @@
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
+    "geist": "^1.9.2",
     "grammy": "^1.46.0",
     "html5-qrcode": "^2.3.8",
     "next": "16.4.6",

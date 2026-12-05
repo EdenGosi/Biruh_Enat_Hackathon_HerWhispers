@@ -10,7 +10,10 @@ if (typeof process.loadEnvFile === "function") {
 async function run() {
   const { bot } = await import("./bot");
   const { syncBotProfile } = await import("./privacy");
-  await syncBotProfile(bot.api);
+  // The description is cosmetic: a network blip here must not stop the bot.
+  await syncBotProfile(bot.api).catch((error) => {
+    console.warn("Could not update the bot description (continuing):", error.message);
+  });
   await bot.start({
     onStart: ({ username }) => {
       console.log(`HerWhispers Telegram bot @${username} is polling.`);

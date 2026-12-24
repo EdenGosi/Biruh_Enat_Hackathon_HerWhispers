@@ -48,3 +48,7 @@ collect or display students' names, Telegram usernames, or phone numbers.
 The Amharic assessment title is required by the database schema. If applying
 the schema manually to another database, run `prisma/add_amharic_support.sql`
 after confirming existing assessments have Amharic titles.
+
+## Pickup demo (simulated)
+
+`/demo/pickup` is a standalone, simulated walk-through: request a pickup code, redeem it at a desk with no internet, and read an aggregate report that hides small groups. It uses made-up data held in the browser tab and does not touch the bot, the dashboard or the database. The logic is in `lib/pickupDemo.ts`; run its tests with `npm test`.

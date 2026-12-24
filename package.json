@@ -10,7 +10,8 @@
     "db:setup": "prisma db push && prisma db execute --schema prisma/schema.prisma --file prisma/seed.sql",
     "postinstall": "prisma skills sync || exit 0",
     "bot:dev": "tsx --env-file=.env telegram/dev-runner.ts",
-    "bot:profile": "tsx --env-file=.env telegram/set-profile.ts"
+    "bot:profile": "tsx --env-file=.env telegram/set-profile.ts",
+    "test": "tsx --test test/*.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
